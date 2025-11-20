@@ -4,6 +4,8 @@ import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.awt.*;
+
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
@@ -43,4 +45,39 @@ public class TextBoxTest {
                 .shouldHave((text("Chumayvo")));
     }
 
+    @Test
+    void testPracticeForm(){
+        open("/automation-practice-form");
+        $(".text-center").as("Название формы")
+                .shouldHave(text("Practice Form"));
+        $("#firstName").as("Имя")
+                .setValue("Polina");
+        $("#lastName").as("Фамилия")
+                .setValue("Koneva");
+        $("#userEmail").as("Почта")
+                .setValue("KPol@mil.ru");
+        $("#gender-radio-2+ Label").as("Пол")
+                .click();
+        $("#userNumber").as("Номер телефона")
+                .setValue("8457679458");
+       // $("#subjectsContainer").as("Предмет")
+              //  .setValue("His");
+        //выбрать из выпадающего списка//
+        $("#hobbies-checkbox-3+Label").as("Хобби")
+                .click();
+        $("#uploadPicture").as("Файл")
+                .click();
+        //добавить загрузку файла//
+        $("#currentAddress").as("Адрес")
+                .setValue("Penza");
+
+
+
+
+    }
+
+
+
+
 }
+
