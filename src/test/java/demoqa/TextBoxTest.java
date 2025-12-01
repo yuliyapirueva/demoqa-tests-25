@@ -1,13 +1,15 @@
 package demoqa;
 
 import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import java.awt.*;
+import java.io.File;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 
@@ -46,8 +48,8 @@ public class TextBoxTest {
     }
 
     @Test
-    void testPracticeForm(){
-        open("/automation-practice-form");
+    void testPracticeForm() {
+        open("https://demoqa.com/automation-practice-form");
         $(".text-center").as("Название формы")
                 .shouldHave(text("Practice Form"));
         $("#firstName").as("Имя")
@@ -60,23 +62,57 @@ public class TextBoxTest {
                 .click();
         $("#userNumber").as("Номер телефона")
                 .setValue("8457679458");
-       // $("#subjectsContainer").as("Предмет")
-              //  .setValue("His");
-        //выбрать из выпадающего списка//
+        $("#subjectsInput").as("Предмет")
+                .setValue("His");
+        $(".subjects-auto-complete__menu").as("Выпадающий список")
+                .$(byText("History"))
+                .click();
         $("#hobbies-checkbox-3+Label").as("Хобби")
                 .click();
-        $("#uploadPicture").as("Файл")
-                .click();
-        //добавить загрузку файла//
+        $("#uploadPicture")
+                .uploadFile(new File("src/test/resources/1.png"));
         $("#currentAddress").as("Адрес")
                 .setValue("Penza");
 
 
+        SelenideElement stateAndCityContainer = $("#stateCity-wrapper").as("Контейнер State and City");
+        stateAndCityContainer.
+                $("#react-select-3-input").as("Поле Штат")
+                .setValue("haryana");
+        stateAndCityContainer
+                .$x(".//*[contains(@id, 'option')]/..").as("Выпадающий список штатов")
+                .$(byText("Haryana"))
+                .click();
+        stateAndCityContainer
+                .$("#react-select-4-input").as("Поле город")
+                .setValue("karnal");
+        stateAndCityContainer
+                .$x(".//*[contains(@id, 'option')]/..").as("Выпадающий список городов")
+                .$(byText("Karnal"))
+                .click();
+        $("#submit")
+                .click();
+        $(".modal-content")
+                .shouldHave(text("Thanks for submitting the form"));
+        $(".table-striped")
+                .shouldHave(text("Polina Koneva"));
+        $(".table-striped")
+                .shouldHave(text("KPol@mil.ru"));
+        $(".table-striped")
+                .shouldHave(text("Female"));
+        $(".table-striped")
+                .shouldHave(text("8457679458"));
+        $(".table-striped")
+                .shouldHave(text("History"));
+        $(".table-striped")
+                .shouldHave(text("Penza"));
+        $("#closeLargeModal")
+                .click();
+        $(".text-center").as("Название формы")
+                .shouldHave(text("Practice Form"));
 
 
     }
-
-
 
 
 }
